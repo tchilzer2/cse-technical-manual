@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Chilzer State Engine™ (CSE) User's Technical Manual and Data Sheet (3-6-9 edition)"
-version: "v1.0.0"
+version: "v1.0.1"
 doi: 10.5281/zenodo.25666619
 date-released: 2026-12-26
 url: "https://github.com/tchilzer2/cse-technical-manual"

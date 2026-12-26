@@ -260,7 +260,7 @@ def _():
     return bad == 0, f"{n:,} (pair, offset) cases over {len(SMALL)} small parts, {bad} exceptions"
 
 
-@check("4.2", "Theorem 1 count: 2^(n-1) L of the T_1 ... T_n offset vectors are two-state, the rest have no joint tick")
+@check("4.2", "Two-State Theorem count: 2^(n-1) L of the T_1 ... T_n offset vectors are two-state, the rest have no joint tick")
 def _():
     A, B = PN["pair_7_19"], PN["triple_17_19_97"]
     two = zero = 0
@@ -287,7 +287,7 @@ def random_engines(count: int, seed: int, max_bits: int = 8):
 ENGINES = random_engines(600 if FULL else 200, 20261226)
 
 
-@check("5.2", "Lemma 2 and the identity write matrix: built from scratch = predicted, and part j changes state exactly when "
+@check("5.2", "Write Lemma and the identity write matrix: built from scratch = predicted, and part j changes state exactly when "
               "w_j XOR (alpha AND carrier j) = 1")
 def _():
     n = bad = 0

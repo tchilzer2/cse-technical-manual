@@ -94,9 +94,9 @@ flip-set planes read the mirror exactly when this bit is 1, and every other plan
 
 *Proof.*
 - Define the relative states r_j = s_j ⊕ s_c0 · [j ∈ C].
-  - By Theorem 1(a) (MANUAL.md 4.2), moving from one of the engine's two ticks to the other flips exactly the
-    carriers, and c0 is one of them. So r is the same at both ticks of a configuration.
-  - Lemma 2 (MANUAL.md 5.2) says writing part i flips r_i and no other r_j. Its h_i depends only on the periods, so
+  - By the Two-State Theorem, part (a) (MANUAL.md 4.2), moving from one of the engine's two ticks to the other flips
+    exactly the carriers, and c0 is one of them. So r is the same at both ticks of a configuration.
+  - The Write Lemma (MANUAL.md 5.2) says writing part i flips r_i and no other r_j. Its h_i depends only on the periods, so
     writes can be applied one after another in any order.
   - Starting from the all-zero build, r = r⁰ ⊕ w, where r⁰ is the all-zero build's relative state vector.
 - Then s_j ⊕ s⁰_j = (r_j ⊕ r⁰_j) ⊕ [j ∈ C] · (s_c0 ⊕ s⁰_c0) = w_j ⊕ [j ∈ C] · α.
@@ -259,5 +259,5 @@ Orbit invariance and the 9-check hold at every level.
 - An admissible tick of the build makes every plane Hit. So it makes each leaf admissible at its own local tick.
 - A certified part has exactly two admissible ticks, so the local tick is one of them.
 - P2 gives what each reads. P0 gives orbit invariance.
-- For nesting trees the same follows from the Nested CSE study's Lemma 3: a little CSE's leaves are in the states S_U
+- For nesting trees the same follows from the Nested CSE study's Decomposition Lemma: a little CSE's leaves are in the states S_U
   or S_U ⊕ c_U. ∎

@@ -1,6 +1,6 @@
 # Chilzer State Engine™ (CSE): User's Technical Manual and Data Sheet
 
-### 3-6-9 edition · v1.0.0 · 2026-12-26
+### 3-6-9 edition · v1.0.1 · 2026-12-26
 
 **Thomas Michael Chilzer Jr.**, with Claude (Anthropic) as AI contributor ·
 **DOI** [10.5281/zenodo.25666619](https://doi.org/10.5281/zenodo.25666619) (all versions; v1.0.0:
@@ -76,7 +76,7 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) and [SOURCES.md](SOURCES.md). New resul
 author's engine and gate, and are credited to him, with Claude as AI contributor.
 
 Cite as: Chilzer, T. M., Jr. (2026). *Chilzer State Engine™ (CSE) User's Technical Manual and Data Sheet (3-6-9
-edition)*, v1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25666619 (see [CITATION.cff](CITATION.cff)).
+edition)*, v1.0.1. Zenodo. https://doi.org/10.5281/zenodo.25666619 (see [CITATION.cff](CITATION.cff)).
 
 ## Licenses
 

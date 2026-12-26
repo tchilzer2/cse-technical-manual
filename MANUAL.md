@@ -1,6 +1,6 @@
 # Chilzer State Engine™ (CSE): User's Technical Manual
 
-**3-6-9 edition · version 1.0.0 · 2026-12-26 · DOI [10.5281/zenodo.25666619](https://doi.org/10.5281/zenodo.25666619)**
+**3-6-9 edition · version 1.0.1 · 2026-12-26 · DOI [10.5281/zenodo.25666619](https://doi.org/10.5281/zenodo.25666619)**
 
 **Author:** Thomas Michael Chilzer Jr. He created the Chilzer State Engine, its goal, the 3-6-9 gate, the planes, Hits
 and dials, Theorem 2 and the Auxiliary Control.
@@ -328,16 +328,22 @@ still pair {2, 5}: K′, 1 − K′, K′ + 3 and 4 − K′.
 A **roster**† is a list of planes (p_i, d_i) ticking together. Its period is T = lcm(m_i). A tick t (mod T) is
 **admissible**† when every plane Hits. N(R) is the number of admissible ticks per period.
 
-Admissible ticks are found with the generalized Chinese remainder theorem (Lemma 0, 4.1): each plane's Hit ticks are
+Admissible ticks are found with the generalized Chinese remainder theorem (Ore's theorem, 4.1): each plane's Hit ticks are
 residues mod m_i, and the admissible ticks are the residues mod T that agree with one Hit tick of every plane.
 `joint_ticks` merges plane by plane and stops if the set grows past a limit (a roster that loose is not a lock).
 
 ### 3.2 Theorem 2: no tick is alone
 
-**Theorem 2** (Thomas Michael Chilzer Jr., node research, DOI 10.5281/zenodo.24639104; extended in the Rotational
-Relationship Lab, part 1, to any base, any dials and mixed directions). Let every period m_i of a roster be even. If
-t is admissible, so is t + T/2. At t + T/2 exactly the planes with v2(m_i) = v2(T) read the mirror 3p − s, and every
-other plane reads the same. So N(R) is even: no roster has exactly one admissible tick.
+**Theorem 2** (no singleton under Hit-only filtering; Thomas Michael Chilzer Jr., node research, DOI
+10.5281/zenodo.24639104). For a nonempty node of full-reptend odd primes, with any fixed offsets, each admissible tick
+t has a distinct admissible partner t + T/2 modulo T. Their class words differ in at least one position.
+(In this manual's words, a node is a roster, 3.1, and its offsets are the dials.)
+
+**Theorem 2 extended** (Rotational Relationship Lab, part 1, DOI 10.5281/zenodo.24737534; proved there). The partner
+exists for any roster of planes, with any bases, any dials and any mix of forward and reverse directions, as long as
+at least one period m_i is even: if t is admissible, so is t + T/2. At t + T/2 exactly the planes with
+v2(m_i) = v2(T) read the mirror 3p − s, and every other plane reads the same. So N(R) is even: no roster has exactly
+one admissible tick.
 
 *Why:* T/2 is an odd multiple of m_i/2 when v2(m_i) = v2(T), so it is a half-turn of that plane; otherwise T/2 is a
 multiple of m_i, a whole number of turns. The mirror keeps every Hit (2.3).
@@ -430,15 +436,15 @@ Take parts P_1 … P_n with periods T_i and ticks a_i and a_i + T_i/2. A **confi
 
 and s_i is then its **state**†. A **joint tick** is a tick t (mod L = lcm T_i) at which every part is admissible.
 
-**Lemma 0** (the generalized Chinese remainder theorem; O. Ore, Amer. Math. Monthly 59 (1952) 365–370). The system
+**Ore's theorem** (the generalized Chinese remainder theorem; O. Ore, Amer. Math. Monthly 59 (1952) 365–370). The system
 t ≡ r_i (mod T_i) has a solution exactly when r_i ≡ r_j (mod g_ij) for every pair, and the solution is then unique
 mod L. In `csekit`: `nt.merge`, `nt.crt`.
 
-### 4.2 The pairwise rule and Theorem 1
+### 4.2 The Pairwise Rule and the Two-State Theorem
 
 These are proved in the Nested CSE study, part 1 (DOI 10.5281/zenodo.25096176, PROOFS_STEP2.md).
 
-**Lemma 1 (pairwise rule).** Let d_ij = (a_i − o_i) − (a_j − o_j) mod g_ij. A state vector s is the state of a joint
+**Pairwise Rule.** Let d_ij = (a_i − o_i) − (a_j − o_j) mod g_ij. A state vector s is the state of a joint
 tick exactly when, for every pair i < j:
 - if v2(T_i) = v2(T_j): d_ij ∈ {0, g_ij/2} and s_i ⊕ s_j = [d_ij = g_ij/2];
 - if v2(T_i) < v2(T_j): d_ij ∈ {0, g_ij/2} and s_i = [d_ij = g_ij/2] (and the same with i and j exchanged).
@@ -446,7 +452,7 @@ tick exactly when, for every pair i < j:
 Each such s belongs to exactly one joint tick mod L. So a configuration is a set of equations over GF(2), one per
 pair, unless one pair rules it out.
 
-**Theorem 1 (two states or none).**
+**Two-State Theorem (two states or none).**
 - (a) Every configuration has 0 or 2 joint ticks. With 2, they are t and t + L/2, and at t + L/2 exactly the parts
   with v2(T_i) = v2(L) have changed state.
 - (b) Exactly 2^(n−1) · L of the T_1 · … · T_n offset vectors are two-state, and the rest have no joint tick. Up to a
@@ -473,8 +479,8 @@ The CSE couples its parts one at a time, in a chosen order:
 - part k at o_k = (a_k − X_<k) mod G_k, where X_<k is the first joint tick of parts 0 … k − 1 and
   G_k = gcd(T_k, L_<k), the gcd of T_k with their joint period.
 
-Then t ≡ X_<k (mod L_<k) and t + o_k ≡ a_k (mod T_k) agree mod G_k, so by Lemma 0 the k + 1 parts have a joint tick,
-and by Theorem 1 exactly two. These are the engine's **base offsets**, and the first joint tick of all n parts is
+Then t ≡ X_<k (mod L_<k) and t + o_k ≡ a_k (mod T_k) agree mod G_k, so by Ore's theorem the k + 1 parts have a joint
+tick, and by the Two-State Theorem exactly two. These are the engine's **base offsets**, and the first joint tick of all n parts is
 **X(0)**. Every order gives a two-state engine; the order fixes the base offsets, X(0) and which carrier is first
 (5.1).
 
@@ -490,8 +496,8 @@ Control. The engine below is the direct-addressing engine of the Rotational Rela
 ### 5.1 Roles
 
 Let τ = v2(L).
-- **Carriers**†: the parts with v2(T_i) = τ. There is always at least one. By Theorem 1(a), the carriers are exactly
-  the parts that change state between the engine's two ticks.
+- **Carriers**†: the parts with v2(T_i) = τ. There is always at least one. By the Two-State Theorem, part (a), the carriers
+  are exactly the parts that change state between the engine's two ticks.
 - **Pinned**† parts: all the others. They keep their state at both ticks.
 - **The first carrier** c0: the first carrier in coupling order. It is never written; its state is the **free bit**.
 
@@ -501,7 +507,7 @@ Every part except c0 is **written**†. Writing bit w_i = 1 moves part i, and on
 
   h_i = gcd(T_i, M_i)/2, where M_i = lcm of the other parts' periods.
 
-**Lemma 2 (a write flips exactly one relative state).** Nested CSE study, part 1, PROOFS_STEP2.md; measured as the
+**Write Lemma (a write flips exactly one relative state).** Nested CSE study, part 1, PROOFS_STEP2.md; measured as the
 identity write matrix in the Rotational Relationship Lab, part 2 (E32f, 2,000 of 2,000 engines). Let
 r_j = s_j ⊕ (s_c0 · [j is a carrier]) be part j's state relative to the first carrier. A write of part i keeps the
 configuration two-state, flips r_i and leaves every other r_j unchanged.
@@ -513,8 +519,8 @@ pattern w (one bit per written part, in coupling order).
 ### 5.3 The bit ledger
 
 An engine of n parts holds **n − 1 written bits and one free bit**.
-- The 2^(n−1) write patterns give the 2^(n−1) two-state configurations of Theorem 1(b), one to one (bit conservation,
-  Nested CSE study, part 1, Theorem 3).
+- The 2^(n−1) write patterns give the 2^(n−1) two-state configurations of the Two-State Theorem, part (b), one to one
+  (the Bit Conservation Theorem, Nested CSE study, part 1).
 - The free bit is the choice between the two ticks (5.6). It is not an input: it cannot change any relative state.
 - **The 9 does not change the ledger.** The trit words are fixed by the class words and the build (5.9), so they add
   readings, not bits.
@@ -529,8 +535,8 @@ The engine's two ticks for write pattern w are X(w) and X(w) + L/2, with (Rotati
 X(w) is always taken in 0 … L/2 − 1, the earlier of the two ticks (so is X(0)).
 
 *Why:* a write moves part i by h_i and nothing else, so the joint tick must move by an amount that every other part
-sees as a whole number of half-turns (0 mod T_j/2) and part i sees as −h_i up to a half-turn. Lemma 0 gives that
-amount uniquely mod L/2. `Engine.tick(w)` returns X(w); `Engine.predict(w, a)` returns the read tick X(w) + a · L/2,
+sees as a whole number of half-turns (0 mod T_j/2) and part i sees as −h_i up to a half-turn. Ore's theorem gives
+that amount uniquely mod L/2. `Engine.tick(w)` returns X(w); `Engine.predict(w, a)` returns the read tick X(w) + a · L/2,
 the offsets, every part's state, the free bit and every plane's 3-6-9 words, from the data sheets alone.
 `Engine.build(w)` recomputes the joint ticks from scratch, as an independent check.
 
@@ -606,8 +612,8 @@ Its flip-set planes then read the mirror 3p − s of their all-zero-build readin
 reads exactly as in the all-zero build.
 
 *Why* (PROOFS.md, P3): relative to the all-zero build, the relative states change exactly at the written parts
-(Lemma 2); the first carrier changes by α, and with it every carrier (Theorem 1(a)); so part j's state changes by
-w_j ⊕ α · [carrier]. A certified part sits at one of its two ticks, and the Part 3-6-9 Sheet Law (3.5) says what the
+(the Write Lemma); the first carrier changes by α, and with it every carrier (the Two-State Theorem, part (a)); so
+part j's state changes by w_j ⊕ α · [carrier]. A certified part sits at one of its two ticks, and the Part 3-6-9 Sheet Law (3.5) says what the
 other tick reads.
 
 **What follows:**
@@ -693,11 +699,11 @@ parts 17core_7 and 23core do.
 
 A **nesting tree**† has parts at its leaves; each inner node is a little CSE whose units are its children, each
 child engine used as one unit (flattened, 6.1). Nested CSE study, part 1 (DOI 10.5281/zenodo.25096176) proves:
-- **bit conservation** (its Theorem 3): a tree over n parts has n − 1 bits, and write patterns map one to one onto
-  its configurations;
-- **locality** (its Theorem 2, not to be confused with Thomas's Theorem 2 of 3.2): the configuration inside a little
-  CSE, up to its own free bit, depends only on the bits of its own subtree;
-- **decomposition** (its Lemma 3): at every joint tick of the root, the leaves of a little CSE U are in the states
+- the **Bit Conservation Theorem**: a tree over n parts has n − 1 bits, and write patterns map one to one onto its
+  configurations;
+- the **Locality Theorem**: the configuration inside a little CSE, up to its own free bit, depends only on the bits of
+  its own subtree;
+- the **Decomposition Lemma**: at every joint tick of the root, the leaves of a little CSE U are in the states
   S_U or S_U ⊕ c_U (c_U: U's top leaves), so each leaf sits at one of its own two ticks;
 - **one free bit**: at every write, reading at X + L/2 flips exactly the top parts.
 

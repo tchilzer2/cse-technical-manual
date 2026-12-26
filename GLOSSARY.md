@@ -18,7 +18,7 @@ defined by this manual, not as field vocabulary.
 | amplitude state | a normalized vector prepared by state preparation (swap sign, still state, class sign) | 8.3 | here |
 | Auxiliary Control | the control that picks which of an engine's two ticks is read (X or X + L/2; on qubits, X on the top qubit) | 5.6 | TMC |
 | base offsets, X(0) | the offsets and first joint tick of the all-zero build | 4.4 | TMC |
-| bit ledger | n parts hold n − 1 written bits and one free bit | 5.3 | here (the count is the Nested study's bit conservation) |
+| bit ledger | n parts hold n − 1 written bits and one free bit | 5.3 | here (the count is the Nested study's Bit Conservation Theorem) |
 | carrier | a part with v2(T) = v2(L); the carriers switch between the two ticks | 5.1 | TMC |
 | carrier-taker, co-carrier, time shifter, silent store | the five functions of a block added to a host | 6.2 | TMC (CQBlocks) |
 | centered trit u | the 9 written as −1, 0, +1 (u = 0 is still) | 2.2 | TMC (Capstone Turn) |
@@ -53,7 +53,7 @@ defined by this manual, not as field vocabulary.
 | mirror | the reading half a turn later, s → 3p − s | 2.3 | TMC |
 | moving plane, still plane | a plane in orbit A or B (its trit follows its class bit); a plane in orbit S (trit 2) | 2.2 | here |
 | nesting tree | a tree of little CSEs with parts at the leaves | 6.3 | TMC (Nested study) |
-| node | the node research's name for a certified roster; every node is a part | 3.4 | TMC |
+| node | the node research's word for a roster (3.1), kept only at ticks where every plane Hits; its named nodes (the cores) are certified parts | 3.2, 3.4 | TMC |
 | odd weight | the total probability of the odd outcomes of a spectral readout (its lowest bit) | 8.4 | here (Phase 6 called it the odd-frequency weight, and the leak on hardware) |
 | offset | where a part is placed in a configuration | 4.1 | TMC |
 | orbit, orbit letters A, S, B | the three pairs of K′ values exchanged by the half-turn: {0, 1}, {2, 5}, {3, 4} | 2.2 | here |
@@ -89,4 +89,3 @@ defined by this manual, not as field vocabulary.
 | odd weight | odd-frequency weight; on hardware, the leak |
 | gadget | Gizmo (Chilzer Clockworks Studio™) |
 | parity readout | class-number readout (part 2, CQBlocks) |
-| the Nested study's Theorem 2 (locality) | not the same as Theorem 2 of the node research (no tick is alone) |
