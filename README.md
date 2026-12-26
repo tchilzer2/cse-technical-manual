@@ -3,7 +3,8 @@
 ### 3-6-9 edition · v1.0.1 · 2026-12-26
 
 **Thomas Michael Chilzer Jr.**, with Claude (Anthropic) as AI contributor ·
-**DOI** [10.5281/zenodo.25666619](https://doi.org/10.5281/zenodo.25666619) (all versions; v1.0.0:
+**DOI** [10.5281/zenodo.25666619](https://doi.org/10.5281/zenodo.25666619) (all versions; v1.0.1:
+[10.5281/zenodo.25668441](https://doi.org/10.5281/zenodo.25668441); v1.0.0:
 [10.5281/zenodo.25666620](https://doi.org/10.5281/zenodo.25666620)) ·
 **Code** [github.com/tchilzer2/cse-technical-manual](https://github.com/tchilzer2/cse-technical-manual)
 
