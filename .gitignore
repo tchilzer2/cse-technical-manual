@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.zenodo-metadata.json
+circuits/record_*.json
+.pytest_cache/

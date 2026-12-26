@@ -1,0 +1,87 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Chilzer State Engine™ (CSE) User's Technical Manual and Data Sheet (3-6-9 edition)"
+version: "v1.0.0"
+doi: 10.5281/zenodo.25666619
+date-released: 2026-12-26
+url: "https://github.com/tchilzer2/cse-technical-manual"
+repository-code: "https://github.com/tchilzer2/cse-technical-manual"
+type: software
+authors:
+  - family-names: "Chilzer"
+    given-names: "Thomas Michael"
+    name-suffix: "Jr."
+license: "CC-BY-NC-4.0"
+keywords:
+  - Chilzer State Engine
+  - 3-6-9 gate
+  - technical manual
+  - data sheet
+  - repeating decimals
+  - Chinese remainder theorem
+  - quantum circuits
+  - known-answer circuits
+references:
+  - type: software
+    title: "Full-reptend node constraints"
+    doi: 10.5281/zenodo.24639104
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Rotational Relationship Lab, part 1: Phases 1-4"
+    doi: 10.5281/zenodo.24737534
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Rotational Relationship Lab, part 2: Phases 5-6"
+    doi: 10.5281/zenodo.24791734
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Rotational Relationship Lab, part 3: the Chilzer QPU Doctor"
+    doi: 10.5281/zenodo.24847073
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "CQBlocks"
+    doi: 10.5281/zenodo.24908937
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Nested CSE study: engines made of CSE bits"
+    doi: 10.5281/zenodo.25096176
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Nested CSE study, part 2: linked engines"
+    doi: 10.5281/zenodo.25168078
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "Chilzer Clockworks Studio"
+    doi: 10.5281/zenodo.25214175
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
+  - type: software
+    title: "The Capstone Turn"
+    doi: 10.5281/zenodo.25583196
+    authors:
+      - family-names: "Chilzer"
+        given-names: "Thomas Michael"
+        name-suffix: "Jr."
